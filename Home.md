@@ -87,7 +87,7 @@ export PYTHONPATH=$HOME/python/Python-3.8.2
 
 Pypi (Python Package Index) is a repository of software for the Python programming language. In other word, Pypi is where most libraries are stored and updated. Anyone can download any library on Pypi and upload his own library. To get a library from Pypi we need pip. Two way to install pip and one way to update if you already have pip. You can find the official tutorial [here](https://pip.pypa.io/en/stable/installation/). To know if you have pip already installed:
 
-`pip version`
+`pip --version`
 
 If it is install go to *c. Changing pip version* else go to *a. ensurepip* or *b. get-pip*.
 
