@@ -7,12 +7,27 @@ DBS 3 has been completely re-designed and re-implemented in Python on the basis 
 
 # 1. Dependencies
 
+## 1.1 Python dependancies
+
 Dbs3-client have 2 python dependencies.
 | Dependency's name | Pypi link | version |
 |-------------------|-----------|---------|
 | dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.1 |
 |pycurl| [pycurl · PyPI](https://pypi.org/project/pycurl/) |7.43.0.6|
 
+
+## 1.2 Libcurl
+
+*Note: If libcurl is already installed, you can skip this step.*
+To use libcurl, is highly recommanded to use linux or MacOS.
+Dbs3-client use pycurl, which requires libcurl. We will see in this section how to get libcurl. Run the following command:
+- Redhat base:
+
+`sudo yum install libcurl-devel`
+
+- Debian base:
+
+`sudo apt-get install libcurl-devel`
 
 # 2. Install Python
 
@@ -114,20 +129,7 @@ You can now export those path:
 	export PYTHONPATH=$HOME/python/Python-3.8.2/:$PYTHONPATH
 	export LD_LIBRARY_PATH="$(python -c 'import site; print(site.getsitepackages()[0])')":$LD_LIBRARY_PATH
 
-## 2.4 Download of libcurl
-
-*Note: If libcurl is already installed, you can skip this step.*
-To use libcurl, is highly recommanded to use linux or MacOS.
-Dbs3-client use pycurl, which requires libcurl. We will see in this section how to get libcurl. Run the following command:
-- Redhat base:
-
-`sudo yum install libcurl-devel`
-
-- Debian base:
-
-`sudo apt-get install libcurl-devel`
-
-## 2.5 Dowload pycurl
+## 2.4 Dowload pycurl
 
 PycURL is a Python interface to [libcurl](https://curl.haxx.se/libcurl/), the multiprotocol file transfer library. Similarly to the [urllib](http://docs.python.org/library/urllib.html) Python module, PycURL can be used to fetch objects identified by a URL from a Python program.
 
@@ -136,7 +138,7 @@ Dbs3-client use pycurl and to avoid error, you will need to run:
 	export PYCURL_SSL_LIBRARY=nss
     pip install --compile --install-option="--with-nss" --no-cache-dir pycurl
 
-## 2.6 Download DBS3-Client from pypi
+## 2.5 Download DBS3-Client from pypi
 
 You now have **python3** and **pip** installed. You are finally able to download libraries from pypi.
 On pypi you will be able to find [dbs3-client](https://pypi.org/project/dbs3-client/).
