@@ -10,7 +10,7 @@ DBS 3 has been completely re-designed and re-implemented in Python on the basis 
 Dbs3-client have 2 python dependencies.
 | Dependency's name | Pypi link | version |
 |-------------------|-----------|---------|
-| dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.0 |
+| dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.1 |
 |pycurl| [pycurl · PyPI](https://pypi.org/project/pycurl/) |7.43.0.6|
 
 
