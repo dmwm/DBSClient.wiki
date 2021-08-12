@@ -5,16 +5,24 @@ The **Data Bookkeeping Service 3** (DBS 3) provides an improved event data catal
 
 DBS 3 has been completely re-designed and re-implemented in Python on the basis of a CherryPy based environment for developing RESTful (Representational State Transfer) web services, which is commonly used within the data management and workload management (DMWM) group of CMS. DBS 3 is using the Java Script Object Notation (JSON) dataformat for interchanging information and Oracle as database backend.
 
+DBS3-Client is the python client of DBS3. It enable to user to use DBS3 through Python.
+
 # 1. Dependencies
 
 ## 1.1 Python dependancies
 
-Dbs3-client have 2 python dependencies. You can use any Python version higher or equal than 3.8.2.
+Dbs3-client have 2 python dependencies.
 | Dependency's name | Pypi link | version |
 |-------------------|-----------|---------|
 | dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.1 |
 |pycurl| [pycurl · PyPI](https://pypi.org/project/pycurl/) |7.43.0.6|
 
+
+***
+
+You can use any Python version higher or equal than 3.8.2.
+
+![python-version](https://img.shields.io/badge/python%20version-%3E%3D3.8.2-blue?style=flat&logo=python)
 
 ## 1.2 Libcurl
 
@@ -37,39 +45,43 @@ In this first part we are going to install Python 3 and pip. We are going to fol
 
 We are going to install Python 3.8.2. *Note : You can use any Python version higher than 3.8.2.*
 
-    mkdir $HOME/python
-    cd $HOME/python
-    wget https://www.python.org/ftp/python/3.8.2/Python-3.8.2.tgz
-    tar zxfv Python-3.8.2.tgz
-    find $HOME/python -type d | xargs chmod 0755
-    cd Python-3.8.2
-    ./configure --prefix=$HOME/python
+```sh
+mkdir $HOME/python
+cd $HOME/python
+wget https://www.python.org/ftp/python/3.8.2/Python-3.8.2.tgz
+tar zxfv Python-3.8.2.tgz
+find $HOME/python -type d | xargs chmod 0755
+cd Python-3.8.2
+./configure --prefix=$HOME/python
+```
 
 If you  get an "No acceptable C compiler found in $PATH" error while running the last command, it mean that python could not find gcc. Please then run the following  command:
 - Redhat base:
 
-`sudo yum groupinstall "Development Tools"`
-
-`sudo yum install openssl-devel`
-
-`sudo yum -y install libffi-devel`
+```sh
+sudo yum groupinstall "Development Tools"
+sudo yum install openssl-devel
+sudo yum -y install libffi-devel
+```
 
 - Debian base:
 
-`sudo apt-get install build-essential`
-
-`sudo apt-get install openssl-devel`
-
-`sudo apt-get -y install libffi-devel`
+```sh
+sudo apt-get install build-essential
+sudo apt-get install openssl-devel
+sudo apt-get -y install libffi-devel
+```
 
 Solution found on [stackoverflow](https://stackoverflow.com/questions/19816275/python-no-acceptable-c-compiler-found-in-path-when-installing-python).
 You will then be able to redo the previous command (`./configure --prefix=$HOME/python`).
 
 To finish run the following:
 
-    make && make install
-    export PATH=$HOME/python/Python-3.8.2/:$PATH
-    export PYTHONPATH=$HOME/python/Python-3.8.2
+```sh
+make && make install
+export PATH=$HOME/python/Python-3.8.2/:$PATH
+export PYTHONPATH=$HOME/python/Python-3.8.2
+```
 
 ## 2.2 Installation of pip
 
@@ -98,8 +110,10 @@ This is a Python script that uses some bootstrapping logic to install pip.
 
 If you already have an old version of pip3 or you need to change the version of your pip, You can run the next command (we are getting the 21.2.2 version in the next example):
 
-    export PATH=$HOME/python/bin:$PATH
-	pip3 install pip==21.2.2
+```sh
+export PATH=$HOME/python/bin:$PATH
+pip3 install pip==21.2.2
+```
 
 ## 2.3 Ensure python and pip are installed
 
@@ -129,9 +143,11 @@ Be sure to have a **python** version higher than **3.8.2** (version 3.8.2 is rec
 
 You can now export those path:
 
-    export PATH=$HOME/python/Python-3.8.2/:$HOME/.local/bin:$PATH
-	export PYTHONPATH=$HOME/python/Python-3.8.2/:$PYTHONPATH
-	export LD_LIBRARY_PATH="$(python -c 'import site; print(site.getsitepackages()[0])')":$LD_LIBRARY_PATH
+```sh
+export PATH=$HOME/python/Python-3.8.2/:$HOME/.local/bin:$PATH
+export PYTHONPATH=$HOME/python/Python-3.8.2/:$PYTHONPATH
+export LD_LIBRARY_PATH="$(python -c 'import site; print(site.getsitepackages()[0])')":$LD_LIBRARY_PATH
+```
 
 ## 2.4 Dowload pycurl
 
@@ -139,8 +155,10 @@ PycURL is a Python interface to [libcurl](https://curl.haxx.se/libcurl/), the mu
 
 Dbs3-client use pycurl and to avoid error, you will need to run:
 
-	export PYCURL_SSL_LIBRARY=nss
-    pip install --compile --install-option="--with-nss" --no-cache-dir pycurl==7.43.0.6
+```sh
+export PYCURL_SSL_LIBRARY=nss
+pip install --compile --install-option="--with-nss" --no-cache-dir pycurl==7.43.0.6
+```
 
 ## 2.5 Download DBS3-Client from pypi
 
@@ -161,7 +179,9 @@ If you need a specific **version** of it, you can precise the version wanted lik
 
 You have now succesfully installed DBSClient. Before we start using it, you need to export the DBS3-Client_Root to the site package:
 
-    export DBS3_CLIENT_ROOT="$(python -c 'import site; print(site.getsitepackages()[0])')"/DbsClient/
+```sh
+export DBS3_CLIENT_ROOT="$(python -c 'import site; print(site.getsitepackages()[0])')"/DbsClient/
+```
 
 We will now set up the key and certificate. First we will convert our userkey.pem into rsa key:
 
@@ -169,10 +189,63 @@ We will now set up the key and certificate. First we will convert our userkey.pe
 
 You can also export your certificate and key to make your python script easier (if you export, you won't have to tell python where your certificate and key are):
 
-    export X509_USER_CERT=$HOME/.globus/usercert.pem
-	export X509_USER_KEY=$HOME/.globus/rsauserkey.pem
+```sh
+export X509_USER_CERT=$HOME/.globus/usercert.pem
+export X509_USER_KEY=$HOME/.globus/rsauserkey.pem
+```
 
 # 3. Ensure everything work
 ## 3.1 Ensure python libraries work
 
-We can quick
+We can quickly check if library work using the python interpreter in the terminal. You can load python interpreter with:
+
+`python`
+
+Then you can try to import pycurl for example:
+
+    import pycurl
+
+If there is no error message, you library works.
+
+## 3.2 Try to read
+
+You can run the following python script to ensure you can read:
+
+```python
+# DBS-3 imports
+from dbsClient.apis.dbsClient import *
+url="https://cmsweb-testbed.cern.ch/dbs/prod/global/DBSReader/"
+# API Object
+dbs3api = DbsApi(url=url)
+
+# print(dbs3api.listDataTiers())
+
+print(dbs3api.listDataTiers(data_tier_name='AOD'))
+```
+
+## 3.3 Try to write
+
+You can run the following python script to ensure you can write:
+
+```python
+from dbsClient.apis.dbsClient import *
+import os
+
+url="https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter/"
+# API Object
+dbs3api = DbsApi(url=url)
+
+for j in range(101, 102):
+    acq_era={'acquisition_era_name': 'FirstName_LastName%s' %(j), 'description': 'testing_insert_era2',
+         'start_date':1234567890}
+
+    print(dbs3api.insertAcquisitionEra(acq_era))
+
+
+print(dbs3api.listAcquisitionEras_ci(acquisition_era_name='FirstName_LastName%'))
+
+# print("case seneitive")
+
+# print(dbs3api.listAcquisitionEras(acquisition_era_name='FirstName_LastName%'))
+print(dbs3api.listDataTiers(data_tier_name='AOD'))
+```
