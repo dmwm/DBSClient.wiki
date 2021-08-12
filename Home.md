@@ -9,7 +9,7 @@ DBS 3 has been completely re-designed and re-implemented in Python on the basis 
 
 ## 1.1 Python dependancies
 
-Dbs3-client have 2 python dependencies.
+Dbs3-client have 2 python dependencies. You can use any Python version higher or equal than 3.8.2.
 | Dependency's name | Pypi link | version |
 |-------------------|-----------|---------|
 | dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.1 |
@@ -171,3 +171,8 @@ You can also export your certificate and key to make your python script easier (
 
     export X509_USER_CERT=$HOME/.globus/usercert.pem
 	export X509_USER_KEY=$HOME/.globus/rsauserkey.pem
+
+# 3. Ensure everything work
+## 3.1 Ensure python libraries work
+
+We can quick
