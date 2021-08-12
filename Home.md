@@ -89,16 +89,16 @@ Pypi (Python Package Index) is a repository of software for the Python programmi
 
 `pip --version`
 
-If it is install go to *c. Changing pip version* else go to *a. ensurepip* or *b. get-pip*.
+If it is installed go to [Changing pip version](#Changing-pip-version) else go to [Ensurepip](#Ensurepip) or [Get-pip](#Get-pip).
 
-### a. ensurepip
+### Ensurepip
 
 Python comes with an [`ensurepip`](https://docs.python.org/3/library/ensurepip.html#module-ensurepip "(in Python v3.9)") [module](https://pip.pypa.io/en/stable/installation/#python), which can install pip in a Python environment.
 - Linux/MacOS:
 
 `python -m ensurepip --upgrade`
 
-### b. get-pip
+### Get-pip
 
 This is a Python script that uses some bootstrapping logic to install pip.
 -   Download the script, from  [get-pip.py](https://bootstrap.pypa.io/get-pip.py).
@@ -106,7 +106,7 @@ This is a Python script that uses some bootstrapping logic to install pip.
 
 `python get-pip.py`
 
-### c. Changing pip version
+### Changing pip version
 
 If you already have an old version of pip3 or you need to change the version of your pip, You can run the next command (we are getting the 21.2.2 version in the next example):
 
@@ -201,9 +201,12 @@ We can quickly check if library work using the python interpreter in the termina
 
 `python`
 
-Then you can try to import pycurl for example:
+Then you can try to import dbsClient and RestClient (which is dbs3-pycurl):
 
-    import pycurl
+```python
+from dbsClient.apis.dbsClient import *
+from RestClient.RestApi import RestApi
+```
 
 If there is no error message, you library works.
 
