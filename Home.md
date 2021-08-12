@@ -20,7 +20,7 @@ In this first part we are going to install Python 3 and pip. We are going to fol
 
 ## 2.1 Installation of Python 3.8.2
 
-We are going to install Python 3.8.2.
+We are going to install Python 3.8.2. *Note : You can use any Python version higher than 3.8.2.*
 
     mkdir $HOME/python
     cd $HOME/python
@@ -32,12 +32,19 @@ We are going to install Python 3.8.2.
 
 If you  get an "No acceptable C compiler found in $PATH" error while running the last command, it mean that python could not find gcc. Please then run the following  command:
 - Redhat base:
+
 `sudo yum groupinstall "Development Tools"`
+
 `sudo yum install openssl-devel`
+
 `sudo yum -y install libffi-devel`
+
 - Debian base:
+
 `sudo apt-get install build-essential`
+
 `sudo apt-get install openssl-devel`
+
 `sudo apt-get -y install libffi-devel`
 
 Solution found on [stackoverflow](https://stackoverflow.com/questions/19816275/python-no-acceptable-c-compiler-found-in-path-when-installing-python).
@@ -57,19 +64,16 @@ Pypi (Python Package Index) is a repository of software for the Python programmi
 
 Python comes with an [`ensurepip`](https://docs.python.org/3/library/ensurepip.html#module-ensurepip "(in Python v3.9)") [module](https://pip.pypa.io/en/stable/installation/#python), which can install pip in a Python environment.
 - Linux/MacOS:
+
 `python -m ensurepip --upgrade`
-- Windows:
-`py -m ensurepip --upgrade`
 
 ### b. get-pip
 
 This is a Python script that uses some bootstrapping logic to install pip.
 -   Download the script, from  [get-pip.py](https://bootstrap.pypa.io/get-pip.py).
 -   Open a terminal/command prompt,  `cd`  to the folder containing the  `get-pip.py`  file and run:
--- Linux/MacOS:
+
 `python get-pip.py`
--- Windows:
-`py get-pip.py`
 
 ### c. Changing pip version
 
@@ -116,8 +120,11 @@ You can now export those path:
 To use libcurl, is highly recommanded to use linux or MacOS.
 Dbs3-client use pycurl, which requires libcurl. We will see in this section how to get libcurl. Run the following command:
 - Redhat base:
+
 `sudo yum install libcurl-devel`
+
 - Debian base:
+
 `sudo apt-get install libcurl-devel`
 
 ## 2.5 Dowload pycurl
