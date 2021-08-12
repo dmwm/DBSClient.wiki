@@ -5,12 +5,20 @@ The **Data Bookkeeping Service 3** (DBS 3) provides an improved event data catal
 
 DBS 3 has been completely re-designed and re-implemented in Python on the basis of a CherryPy based environment for developing RESTful (Representational State Transfer) web services, which is commonly used within the data management and workload management (DMWM) group of CMS. DBS 3 is using the Java Script Object Notation (JSON) dataformat for interchanging information and Oracle as database backend.
 
+# 1. Dependencies
 
-# 1. Install Python
+Dbs3-client have 2 python dependencies.
+| Dependency's name | Pypi link | version |
+|-------------------|-----------|---------|
+| dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.0 |
+|pycurl| [pycurl · PyPI](https://pypi.org/project/pycurl/) |7.43.0.6|
+
+
+# 2. Install Python
 
 In this first part we are going to install Python 3 and pip. We are going to follow the following [tutorial](https://thelazylog.com/install-python-as-local-user-on-linux/) in the next sections.
 
-## 1.1 Installation of Python 3.8.2
+## 2.1 Installation of Python 3.8.2
 
 We are going to install Python 3.8.2.
 
@@ -41,7 +49,7 @@ To finish run the following:
     export PATH=$HOME/python/Python-3.8.2/:$PATH
     export PYTHONPATH=$HOME/python/Python-3.8.2
 
-## 1.2 Installation of pip
+## 2.2 Installation of pip
 
 Pypi (Python Package Index) is a repository of software for the Python programming language. In other word, Pypi is where most libraries are stored and updated. Anyone can download any library on Pypi and upload his own library. To get a library from Pypi we need pip. Two way to install pip. You can find the official tutorial [here](https://pip.pypa.io/en/stable/installation/).
 
@@ -70,7 +78,7 @@ If you already have an old version of pip3 or you need to change the version of 
     export PATH=$HOME/python/bin:$PATH
 	pip3 install pip==21.2.2
 
-## 1.3 Ensure python and pip are installed
+## 2.3 Ensure python and pip are installed
 
 To ensure that python and pip are installed we are going to run the `which` command.
 The following command:
@@ -102,7 +110,7 @@ You can now export those path:
 	export PYTHONPATH=$HOME/python/Python-3.8.2/:$PYTHONPATH
 	export LD_LIBRARY_PATH="$(python -c 'import site; print(site.getsitepackages()[0])')":$LD_LIBRARY_PATH
 
-## 1.4 Download of libcurl
+## 2.4 Download of libcurl
 
 *Note: If libcurl is already installed, you can skip this step.*
 To use libcurl, is highly recommanded to use linux or MacOS.
@@ -112,7 +120,7 @@ Dbs3-client use pycurl, which requires libcurl. We will see in this section how 
 - Debian base:
 `sudo apt-get install libcurl-devel`
 
-## 1.5 Dowload pycurl
+## 2.5 Dowload pycurl
 
 PycURL is a Python interface to [libcurl](https://curl.haxx.se/libcurl/), the multiprotocol file transfer library. Similarly to the [urllib](http://docs.python.org/library/urllib.html) Python module, PycURL can be used to fetch objects identified by a URL from a Python program.
 
@@ -121,7 +129,7 @@ Dbs3-client use pycurl and to avoid error, you will need to run:
 	export PYCURL_SSL_LIBRARY=nss
     pip install --compile --install-option="--with-nss" --no-cache-dir pycurl
 
-## 1.6 Download DBS3-Client from pypi
+## 2.6 Download DBS3-Client from pypi
 
 You now have **python3** and **pip** installed. You are finally able to download libraries from pypi.
 On pypi you will be able to find [dbs3-client](https://pypi.org/project/dbs3-client/).
@@ -150,11 +158,3 @@ You can also export your certificate and key to make your python script easier (
 
     export X509_USER_CERT=$HOME/.globus/usercert.pem
 	export X509_USER_KEY=$HOME/.globus/rsauserkey.pem
-
-### b. Dependencies
-
-Dbs3-client have 2 python dependencies.
-| Dependency's name | Pypi link | version |
-|-------------------|-----------|---------|
-| dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.0 |
-|pycurl| [pycurl · PyPI](https://pypi.org/project/pycurl/) |7.19.3|
