@@ -73,7 +73,11 @@ To finish run the following:
 
 ## 2.2 Installation of pip
 
-Pypi (Python Package Index) is a repository of software for the Python programming language. In other word, Pypi is where most libraries are stored and updated. Anyone can download any library on Pypi and upload his own library. To get a library from Pypi we need pip. Two way to install pip. You can find the official tutorial [here](https://pip.pypa.io/en/stable/installation/).
+Pypi (Python Package Index) is a repository of software for the Python programming language. In other word, Pypi is where most libraries are stored and updated. Anyone can download any library on Pypi and upload his own library. To get a library from Pypi we need pip. Two way to install pip and one way to update if you already have pip. You can find the official tutorial [here](https://pip.pypa.io/en/stable/installation/). To know if you have pip already installed:
+
+`pip version`
+
+If it is install go to *c. Changing pip version* else go to *a. ensurepip* or *b. get-pip*.
 
 ### a. ensurepip
 
@@ -121,7 +125,7 @@ We can also check their versions:
     python --version
     pip --version
  
-Be sure to have a **python** version higher than **3.8.2** (version 3.8.2 is recommanded) and **pip** version higher than **21.0.0**.
+Be sure to have a **python** version higher than **3.8.2** (version 3.8.2 is recommanded) and **pip** version higher than **21.2.2**.
 
 You can now export those path:
 
@@ -136,7 +140,7 @@ PycURL is a Python interface to [libcurl](https://curl.haxx.se/libcurl/), the mu
 Dbs3-client use pycurl and to avoid error, you will need to run:
 
 	export PYCURL_SSL_LIBRARY=nss
-    pip install --compile --install-option="--with-nss" --no-cache-dir pycurl
+    pip install --compile --install-option="--with-nss" --no-cache-dir pycurl==7.43.0.6
 
 ## 2.5 Download DBS3-Client from pypi
 
