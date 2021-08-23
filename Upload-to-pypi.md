@@ -1,6 +1,6 @@
 # setup.py
 
-The first thing to do before building and uploading to pypi, you will need to change package version
+The first thing to do before building and uploading to pypi, you will need to change package version. To do so you will need to open the setup.py in the root directory. Once open search the following line and change it's version:
 
 ```python
 package_version = "3.17.0"
@@ -40,3 +40,5 @@ python3 -m twine upload --repository pypi dist/*
 
 It will then ask your pypi username and password.
 Congratulation your package is now on pypi.
+
+*Note : More details to upload package to pypi [here](https://github.com/dmwm/WMCore/wiki/DMWM-Packaging-with-PyPi).
