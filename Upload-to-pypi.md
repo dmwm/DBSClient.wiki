@@ -24,8 +24,8 @@ python3 -m pip install --upgrade twine
 Now that everything is installed, you are able to build your package. To do so run the followings:
 
 ```sh
-python3 setup.py sdist
-python3 setup.py bdist_wheel
+python3 setupPypi.py sdist
+python3 setupPypi.py bdist_wheel
 ```
 
 This will create a new dist directory (if it does not exists) and put your build in it. The first command will create a tar.gz file with the source file in it and the second command will create the wheel file.
