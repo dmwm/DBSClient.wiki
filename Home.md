@@ -14,7 +14,7 @@ DBS3-Client is the python client of DBS3. It enable to user to use DBS3 through 
 Dbs3-client have 2 python dependencies.
 | Dependency's name | Pypi link | version |
 |-------------------|-----------|---------|
-| dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.1 |
+| dbs3-pycurl       | [dbs3-pycurl · PyPI](https://pypi.org/project/dbs3-pycurl/) | 3.17.3 |
 |pycurl| [pycurl · PyPI](https://pypi.org/project/pycurl/) |7.43.0.6|
 
 
