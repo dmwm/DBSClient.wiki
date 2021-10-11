@@ -175,9 +175,10 @@ If you need a specific **version** of it, you can precise the version wanted lik
 
     pip install dbs3-client==3.17.0
 
+
 ### b. Export variable
 
-You have now succesfully installed DBSClient. Before we start using it, you need to export the DBS3-Client_Root to the site package:
+You have now successfully installed DBSClient. Before we start using it, you need to export the DBS3-Client_Root to the site package:
 
 ```sh
 export DBS3_CLIENT_ROOT="$(python -c 'import site; print(site.getsitepackages()[0])')"/DbsClient/
