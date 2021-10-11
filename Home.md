@@ -217,7 +217,7 @@ You can run the following python script to ensure you can read:
 ```python
 # DBS-3 imports
 from dbsClient.apis.dbsClient import *
-url="https://cmsweb-testbed.cern.ch/dbs/prod/global/DBSReader/"
+url="https://cmsweb-testbed.cern.ch/dbs/int/global/DBSReader/"
 # API Object
 dbs3api = DbsApi(url=url)
 
