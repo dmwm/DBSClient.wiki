@@ -183,15 +183,11 @@ You have now succesfully installed DBSClient. Before we start using it, you need
 export DBS3_CLIENT_ROOT="$(python -c 'import site; print(site.getsitepackages()[0])')"/DbsClient/
 ```
 
-We will now set up the key and certificate. First we will convert our userkey.pem into rsa key:
-
-    openssl rsa -in $HOME/.globus/f_userkey.pem -out $HOME/.globus/rsauserkey.pem
-
 You can also export your certificate and key to make your python script easier (if you export, you won't have to tell python where your certificate and key are):
 
 ```sh
 export X509_USER_CERT=$HOME/.globus/usercert.pem
-export X509_USER_KEY=$HOME/.globus/rsauserkey.pem
+export X509_USER_KEY=$HOME/.globus/userkey.pem
 ```
 
 # 3. Ensure everything work
