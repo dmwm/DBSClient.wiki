@@ -170,10 +170,12 @@ On pypi you will be able to find [dbs3-client](https://pypi.org/project/dbs3-cli
 As any library on pypi, you can download dbs3-client using the following command:
 
     pip install dbs3-client
+    pip install dbs3-pycurl
 
 If you need a specific **version** of it, you can precise the version wanted like the following example (getting the 3.17.0 version of dbs3-client):
 
-    pip install dbs3-client==3.17.0
+    pip install dbs3-client==3.17.4
+    pip install dbs3-pycurl==3.17.4
 
 
 ### b. Export variable
