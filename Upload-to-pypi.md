@@ -1,6 +1,6 @@
 # setup.py
 
-The first thing to do before building and uploading to pypi, you will need to change package version. To do so you will need to open the setup.py in the root directory. Once open search the following line and change it's version:
+The first thing to do before building and uploading to pypi, you will need to change package version. To do so you will need to open the setupPypi.py in the root directory. Once open search the following line and change it's version:
 
 ```python
 package_version = "3.17.0"
