@@ -146,7 +146,7 @@ You can now export those path:
 ```sh
 export PATH=$HOME/python/Python-3.8.2/:$HOME/.local/bin:$PATH
 export PYTHONPATH=$HOME/python/Python-3.8.2/:$PYTHONPATH
-export LD_LIBRARY_PATH="$(python -c 'import site; print(site.getsitepackages()[0])')":$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH="$(python3 -c 'import site; print(site.getsitepackages()[0])')":$LD_LIBRARY_PATH
 ```
 
 ## 2.4 Dowload pycurl
