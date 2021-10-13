@@ -183,7 +183,7 @@ If you need a specific **version** of it, you can precise the version wanted lik
 You have now successfully installed DBSClient. Before we start using it, you need to export the DBS3-Client_Root to the site package:
 
 ```sh
-export DBS3_CLIENT_ROOT="$(python3 -c 'import site; print(site.getsitepackages()[0])')"/DbsClient/
+export DBS3_CLIENT_ROOT="$(python3 -c 'import site; print(site.getsitepackages()[0])')"/dbsClient/
 ```
 
 You can also export your certificate and key to make your python script easier (if you export, you won't have to tell python where your certificate and key are):
