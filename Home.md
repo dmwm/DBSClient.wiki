@@ -24,7 +24,7 @@ You can use any Python version higher or equal than 3.8.2.
 
 ![python-version](https://img.shields.io/badge/python%20version-%3E%3D3.8.2-blue?style=flat&logo=python)
 
-## 1.2 Libcurl and python3-devel
+## 1.2  Libcurl and python3-devel
 
 *Note: If libcurl is already installed, you can skip this step.*
 To use libcurl, is highly recommanded to use linux or MacOS.
@@ -32,11 +32,15 @@ Dbs3-client use pycurl, which requires libcurl. We will see in this section how 
 - Redhat base:
 
  check first
+
 `sudo yum list installed | grep curl-devel`
+
 `sudo yum list installed | grep python3-devel`
 
  install if not yet 
+
 `sudo yum install libcurl-devel`
+
 `sudo yum install -y curl-devel python3-devel`
 
 - Debian base:
