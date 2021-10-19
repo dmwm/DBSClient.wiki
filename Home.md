@@ -156,6 +156,7 @@ PycURL is a Python interface to [libcurl](https://curl.haxx.se/libcurl/), the mu
 Dbs3-client use pycurl and to avoid error, you will need to run:
 
 ```sh
+pip install certifi
 export PYCURL_SSL_LIBRARY=nss
 pip install --compile --install-option="--with-nss" --no-cache-dir pycurl==7.43.0.6
 ```
