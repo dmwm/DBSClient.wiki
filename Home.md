@@ -20,7 +20,7 @@ Dbs3-client have 2 python dependencies.
 
 ***
 
-You can use any Python version higher or equal than 3.8.2.
+You can use any Python version higher or equal than 3.6.8. The CERN default python3 version is 3.6.8.
 
 ![python-version](https://img.shields.io/badge/python%20version-%3E%3D3.8.2-blue?style=flat&logo=python)
 
@@ -53,7 +53,7 @@ In this first part we are going to install Python 3 and pip. We are going to fol
 
 ## 2.1 Installation of Python 3.8.2
 
-We are going to install Python 3.8.2. *Note : You can use any Python version higher than 3.8.2.*
+We are going to install Python 3.8.2. *Note : You can use any Python version higher than 3.6.8.*
 
 ```sh
 mkdir $HOME/python
@@ -118,7 +118,7 @@ This is a Python script that uses some bootstrapping logic to install pip.
 
 ### Changing pip version
 
-If you already have an old version of pip3 or you need to change the version of your pip, You can run the next command (we are getting the 21.2.2 version in the next example):
+If you already have an old version of pip3 or you need to change the version of your pip, You can run the next command (we are getting the 21.2.2 version in the next example). Note CERN default pip is 9.x that shipped with python 3.6.8. This pip will not work with  :
 
 ```sh
 export PATH=$HOME/python/bin:$PATH
