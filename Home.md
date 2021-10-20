@@ -118,7 +118,7 @@ This is a Python script that uses some bootstrapping logic to install pip.
 
 ### Changing pip version
 
-If you already have an old version of pip3 or you need to change the version of your pip, You can run the next command (we are getting the 21.2.2 version in the next example). Note CERN default pip is 9.x that shipped with python 3.6.8. This pip will not work with  :
+If you already have an old version of pip3 or you need to change the version of your pip, You can run the next command (we are getting the 21.2.2 version in the next example). Note CERN default pip is 9.x that shipped with python 3.6.8. This pip will not work with the current version of twine if you are going to build DBSClient and upload it to pypi :
 
 ```sh
 export PATH=$HOME/python/bin:$PATH
@@ -149,7 +149,7 @@ We can also check their versions:
     python --version
     pip --version
  
-Be sure to have a **python** version higher than **3.8.2** (version 3.8.2 is recommanded) and **pip** version higher than **21.2.2**.
+Be sure to have a **python** version higher than **3.6.8** and **pip** version higher than **21.2.2**.
 
 You can now export those path:
 
