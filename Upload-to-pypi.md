@@ -42,10 +42,17 @@ This will create a new dist directory (if it does not exists) and put your build
 
 # Upload the build to pypi
 
-Finaly you can upload your build to pypi with the next command:
+Finally, you can upload your build to pypi with the next command:
 
 ```sh
+# first, install twine package on your system
+pip3 install twine
+
+# now you can upload your release to PyPi
 python3 -m twine upload --repository pypi dist/*
+
+# alternatively, you may run twine command directly as following:
+twine upload --username <YOUR_LOGIN> -p <YOUR_PASSWORD> --verbose dist/*
 ```
 
 It will then ask your pypi username and password.
