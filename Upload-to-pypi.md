@@ -24,8 +24,18 @@ python3 -m pip install --upgrade twine
 Now that everything is installed, you are able to build your package. To do so run the followings:
 
 ```sh
-python3 setupPypi.py sdist
-python3 setupPypi.py bdist_wheel
+# to build tar ball of the current release
+# 
+# first make a proper tag, e.g. git tag 4.0.2
+# then run the following command to create release tar-ball file
+# it will be created under dist/dbs3-client-4.0.2.tar.gz
+python3 setup.py sdist
+
+# to install wheel package first ensure that you have wheel installed on your system
+pip3 install wheel
+
+# now you can run setup with bdist_wheel (without wheel package it will fail):
+python3 setup.py bdist_wheel
 ```
 
 This will create a new dist directory (if it does not exists) and put your build in it. The first command will create a tar.gz file with the source file in it and the second command will create the wheel file.
