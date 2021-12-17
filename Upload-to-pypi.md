@@ -52,7 +52,11 @@ pip3 install twine
 python3 -m twine upload --repository pypi dist/*
 
 # alternatively, you may run twine command directly as following:
-twine upload --username <YOUR_LOGIN> -p <YOUR_PASSWORD> --verbose dist/*
+twine upload --skip-existing --username <YOUR_LOGIN> --verbose dist/*
+
+# if load to test pypi
+twine upload --skip-existing --repository-url https://test.pypi.org/legacy/ 
+dist/*
 ```
 
 It will then ask your pypi username and password.
