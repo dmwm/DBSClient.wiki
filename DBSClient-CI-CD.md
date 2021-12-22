@@ -1,1 +1,35 @@
-Welcome to the DBSClient wiki!
+# setup.py
+
+The first thing to do before building and uploading to pypi, you will need to change package version. To do so you will need to open the setupPypi.py in the root directory. Once open search the following line and change it's version:
+
+```python
+package_version = "3.17.0"
+```
+
+# Import needed package
+
+You will need 2 libraries to build and install your package:
+* build
+* twine
+
+To install them run the following commands:
+
+```sh
+python3 -m pip install --upgrade build
+python3 -m pip install --upgrade twine
+```
+
+# Build
+
+Now that everything is installed, you are able to build your package. To do so run the followings:
+
+```sh
+# to build tar ball of the current release
+# 
+# first make a proper tag, e.g. git tag 4.0.2
+# then run the following command to create release tar-ball file
+# it will be created under dist/dbs3-client-4.0.2.tar.gz
+python3 setup.py sdist
+
+# to install wheel package first ensure that you have wheel installed on your system
+pip3 install wheel
